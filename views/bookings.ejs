@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Бронирования</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Список бронирований</h1>
+    <nav>
+      <a href="/">Главная</a>
+      <a href="/resources">Ресурсы</a>
+      <a href="/bookings">Бронирования</a>
+      <% if (user) { %>
+        <a href="/logout">Выйти (<%= user.name %>)</a>
+      <% } else { %>
+        <a href="/login">Войти</a>
+      <% } %>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Создать новое бронирование</h2>
+    <form action="/bookings" method="POST">
+      <div>
+        <label for="resourceId">Ресурс:</label>
+        <select id="resourceId" name="resourceId" required>
+          <!-- Список ресурсов должен быть передан из контроллера -->
+          <% resources.forEach(resource => { %>
+            <option value="<%= resource.id %>"><%= resource.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div>
+        <label for="startTime">Начало:</label>
+        <input type="datetime-local" id="startTime" name="startTime" required>
+      </div>
+      <div>
+        <label for="endTime">Конец:</label>
+        <input type="datetime-local" id="endTime" name="endTime" required>
+      </div>
+      <div>
+        <label for="purpose">Цель:</label>
+        <textarea id="purpose" name="purpose"></textarea>
+      </div>
+      <button type="submit">Забронировать</button>
+    </form>
+
+    <h2>Список бронирований</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ресурс</th>
+          <th>Пользователь</th>
+          <th>Начало</th>
+          <th>Конец</th>
+          <th>Цель</th>
+          <th>Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% bookings.forEach(booking => { %>
+          <tr>
+            <td><%= booking.resource.name %></td>
+            <td><%= booking.user.name %></td>
+            <td><%= formatDate(booking.start_time) %></td>
+            <td><%= formatDate(booking.end_time) %></td>
+            <td><%= booking.purpose %></td>
+            <td>
+              <form action="/bookings/<%= booking.id %>?_method=DELETE" method="POST">
+                <button type="submit">Отменить</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

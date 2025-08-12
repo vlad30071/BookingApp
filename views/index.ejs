@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Главная</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Система бронирования ресурсов</h1>
+    <nav>
+      <a href="/">Главная</a>
+      <a href="/resources">Ресурсы</a>
+      <a href="/bookings">Бронирования</a>
+      <% if (user) { %>
+        <a href="/logout">Выйти (<%= user.name %>)</a>
+      <% } else { %>
+        <a href="/login">Войти</a>
+      <% } %>
+    </nav>
+  </header>
+  
+  <main>
+    <h2>Добро пожаловать</h2>
+    <p>Используйте меню для навигации по системе бронирования.</p>
+  </main>
+</body>
+</html>
